@@ -1,65 +1,169 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My Library</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libra - Library Management</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
 
-<header>
-    <h1>My Library Management System</h1>
-    <p>Manage books in an easy way</p>
-</header>
+<div class="layout">
 
-<div class="container">
-
-    <div class="stats">
-        <div class="card">
-            <h3>Total Books</h3>
-            <h2 id="total">0</h2>
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">L</span>
+            <span>Libra<span class="dot">.</span></span>
         </div>
 
-        <div class="card">
-            <h3>Available Books</h3>
-            <h2 id="available">0</h2>
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#dashboard" class="nav active">⌂ <span>Dashboard</span></a>
+        <a href="#books" class="nav">▤ <span>All Books</span></a>
+        <a href="#add" class="nav">＋ <span>Add New Book</span></a>
+        <a href="#issue" class="nav">↗ <span>Issue Book</span></a>
+        <a href="#return" class="nav">↙ <span>Return Book</span></a>
+
+        <div class="sidebar-bottom">
+            <div class="help-icon">?</div>
+            <h3>Need Help?</h3>
+            <p>Manage your library with ease.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar" id="dashboard">
+            <div>
+                <p class="small-heading">OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="welcome-text">Welcome back! Here's your library overview.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <b>Admin</b>
+                    <small>Library Manager</small>
+                </div>
+            </div>
         </div>
 
-        <div class="card">
-            <h3>Issued Books</h3>
-            <h2 id="issued">0</h2>
+        <section class="banner">
+            <div>
+                <span class="banner-label">YOUR DIGITAL LIBRARY</span>
+                <h2>A world of knowledge<br>at your fingertips.</h2>
+                <p>Keep your books organized and your library running smoothly.</p>
+                <a href="#add" class="banner-btn">+ Add New Book</a>
+            </div>
+            <div class="banner-art">📚</div>
+            <div class="circle circle-one"></div>
+            <div class="circle circle-two"></div>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Books</span>
+                    <span class="stat-icon purple">▤</span>
+                </div>
+                <h2 id="total">0</h2>
+                <p>Books in your library</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Available Books</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="available">0</h2>
+                <p>Ready to be issued</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Issued Books</span>
+                    <span class="stat-icon orange">↗</span>
+                </div>
+                <h2 id="issued">0</h2>
+                <p>Currently with students</p>
+            </div>
+
+        </section>
+
+        <div class="section-title">
+            <div>
+                <h2>Library Management</h2>
+                <p>Manage your books and student records.</p>
+            </div>
         </div>
-    </div>
 
-    <div class="section">
-        <h2>Add New Book</h2>
-        <input type="text" id="bookName" placeholder="Book name">
-        <button onclick="addBook()">Add Book</button>
-    </div>
+        <section class="management-grid">
 
-    <div class="section">
-        <h2>Issue Book</h2>
-        <input id="issueName" placeholder="Book name">
-        <input id="student" placeholder="Student name">
-        <input id="days" type="number" placeholder="Number of days">
-        <button onclick="issueBook()">Issue Book</button>
-    </div>
+            <div class="panel" id="add">
+                <div class="panel-icon purple">＋</div>
+                <h3>Add New Book</h3>
+                <p>Add a new title to your collection.</p>
+                <input type="text" id="bookName"
+                placeholder="Enter book name">
+                <button onclick="addBook()">Add Book →</button>
+            </div>
 
-    <div class="section">
-        <h2>Return Book</h2>
-        <input id="returnName" placeholder="Book name">
-        <button onclick="returnBook()">Return Book</button>
-    </div>
+            <div class="panel" id="issue">
+                <div class="panel-icon blue">↗</div>
+                <h3>Issue a Book</h3>
+                <p>Assign a book to a student.</p>
+                <input type="text" id="issueName"
+                placeholder="Enter book name">
+                <input type="text" id="student"
+                placeholder="Student name">
+                <input type="number" id="days"
+                placeholder="Number of days">
+                <button onclick="issueBook()">Issue Book →</button>
+            </div>
 
-    <div class="section">
-        <h2>All Books</h2>
-        <input id="search" placeholder="Search book" oninput="loadBooks()">
-        <div id="bookList"></div>
-    </div>
+            <div class="panel" id="return">
+                <div class="panel-icon orange">↙</div>
+                <h3>Return a Book</h3>
+                <p>Complete a book return and check fine.</p>
+                <input type="text" id="returnName"
+                placeholder="Enter book name">
+                <button onclick="returnBook()">Return Book →</button>
+            </div>
 
-    <p id="message"></p>
+        </section>
 
+        <section class="books-panel" id="books">
+
+            <div class="books-heading">
+                <div>
+                    <h2>Book Collection</h2>
+                    <p>All books available in your library.</p>
+                </div>
+
+                <input type="text" id="search"
+                placeholder="⌕  Search books..."
+                oninput="loadBooks()">
+            </div>
+
+            <div class="table-head">
+                <span>BOOK NAME</span>
+                <span>STATUS</span>
+            </div>
+
+            <div id="bookList"></div>
+
+        </section>
+
+        <div id="message"></div>
+
+        <footer>
+            Made with care for better learning. © 2026 Libra Library.
+        </footer>
+
+    </main>
 </div>
 
 <script src="/static/js/script.js"></script>
