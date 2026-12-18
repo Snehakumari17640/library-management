@@ -1,122 +1,101 @@
+
+from flask import Flask, render_template, request, jsonify
 import datetime
+
+app = Flask(__name__)
 
 library = {}
 
-# add book
-def add_book():
-    name = input("Enter book name: ")
-    
-    if name in library:
-        print("Book already in library")
-    else:
-        library[name] = {
-            "available": True,
-            "student": "",
-            "date": None,
-            "days": 0
-        }
-        print("Book added")
+@app.route("/")
+def home():
+    return render_template("index.html")
 
-# show books
+@app.route("/books")
 def show_books():
-    if len(library) == 0:
-        print("No books")
-    else:
-        print("\nBooks list:")
-        for b in library:
-            if library[b]["available"]:
-                print(b, "- Available")
-            else:
-                print(b, "- Issued to", library[b]["student"])
+    return jsonify(library)
 
-# issue book
+@app.route("/add", methods=["POST"])
+def add_book():
+    name = request.json["name"].strip()
+
+    if name == "":
+        return jsonify({"message": "Enter book name"}), 400
+
+    if name in library:
+        return jsonify({"message": "Book already exists"}), 400
+
+    library[name] = {
+        "available": True,
+        "student": "",
+        "date": "",
+        "days": 0
+    }
+
+    return jsonify({"message": "Book added successfully"})
+
+@app.route("/issue", methods=["POST"])
 def issue_book():
-    name = input("Enter book name: ")
+    data = request.json
+
+    name = data["name"]
+    student = data["student"]
+    days = int(data["days"])
 
     if name not in library:
-        print("Book not found")
-        return
+        return jsonify({"message": "Book not found"}), 404
 
-    if library[name]["available"] == False:
-        print("Already issued")
-        return
+    if not library[name]["available"]:
+        return jsonify({"message": "Already issued"}), 400
 
-    student = input("Student name: ")
-    
-    try:
-        days = int(input("For how many days: "))
-    except:
-        print("Wrong input")
-        return
+    if student.strip() == "" or days <= 0:
+        return jsonify({"message": "Enter correct details"}), 400
 
     library[name]["available"] = False
     library[name]["student"] = student
-    library[name]["date"] = datetime.date.today()
+    library[name]["date"] = str(datetime.date.today())
     library[name]["days"] = days
 
-    print("Book issued")
-    print("Fine rule: 10 rs/day, next week 20, then 30...")
+    return jsonify({"message": "Book issued successfully"})
 
-# fine
 def calculate_fine(late):
-    total = 0
+    fine = 0
+
     for i in range(1, late + 1):
         week = (i - 1) // 7 + 1
-        total = total + (10 * week)
-    return total
+        fine += week * 10
 
-# return book
+    return fine
+
+@app.route("/return", methods=["POST"])
 def return_book():
-    name = input("Enter book name: ")
+    name = request.json["name"]
 
     if name not in library:
-        print("Not found")
-        return
+        return jsonify({"message": "Book not found"}), 404
 
-    if library[name]["available"] == True:
-        print("This book was not issued")
-        return
+    book = library[name]
 
-    issue_date = library[name]["date"]
-    allowed = library[name]["days"]
+    if book["available"]:
+        return jsonify({"message": "Book was not issued"}), 400
 
+    issue_date = datetime.date.fromisoformat(book["date"])
     today = datetime.date.today()
+
     used = (today - issue_date).days
+    late = max(0, used - book["days"])
 
-    if used <= allowed:
-        print("Returned on time")
-    else:
-        late = used - allowed
-        fine = calculate_fine(late)
-        print("Late by", late, "days")
-        print("Fine =", fine)
+    fine = calculate_fine(late)
 
-    # reset values
-    library[name]["available"] = True
-    library[name]["student"] = ""
-    library[name]["date"] = None
-    library[name]["days"] = 0
+    book["available"] = True
+    book["student"] = ""
+    book["date"] = ""
+    book["days"] = 0
 
-# menu
-while True:
-    print("\n1 Add")
-    print("2 Show")
-    print("3 Issue")
-    print("4 Return")
-    print("5 Exit")
+    return jsonify({
+        "message": "Book returned successfully",
+        "late": late,
+        "fine": fine
+    })
 
-    ch = input("Choice: ")
-
-    if ch == "1":
-        add_book()
-    elif ch == "2":
-        show_books()
-    elif ch == "3":
-        issue_book()
-    elif ch == "4":
-        return_book()
-    elif ch == "5":
-        print("Bye")
-        break
-    else:
-        print("Wrong choice")
+if __name__ == "__main__":
+    app.run(debug=True)
