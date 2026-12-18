@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Library</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>My Library Management System</h1>
+    <p>Manage books in an easy way</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="card">
+            <h3>Total Books</h3>
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Available Books</h3>
+            <h2 id="available">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Issued Books</h3>
+            <h2 id="issued">0</h2>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Add New Book</h2>
+        <input type="text" id="bookName" placeholder="Book name">
+        <button onclick="addBook()">Add Book</button>
+    </div>
+
+    <div class="section">
+        <h2>Issue Book</h2>
+        <input id="issueName" placeholder="Book name">
+        <input id="student" placeholder="Student name">
+        <input id="days" type="number" placeholder="Number of days">
+        <button onclick="issueBook()">Issue Book</button>
+    </div>
+
+    <div class="section">
+        <h2>Return Book</h2>
+        <input id="returnName" placeholder="Book name">
+        <button onclick="returnBook()">Return Book</button>
+    </div>
+
+    <div class="section">
+        <h2>All Books</h2>
+        <input id="search" placeholder="Search book" oninput="loadBooks()">
+        <div id="bookList"></div>
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
